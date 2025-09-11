@@ -1,64 +1,69 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import TransactionsTable from "@/components/TransactionsTable";
 import CategoryChartCard from "@/components/CategoryChartCard";
 import AnnualSpendingCard from "@/components/AnnualSpendingCard";
 import InsightsCard from "@/components/InsightsCard";
+import {
+  CategoriaChart,
+  GeralChart,
+  getGastosGerais,
+  getGastosPorCategoria,
+  getInsights,
+  Insights,
+} from "@/services/chartsService";
+import UploadButton from "@/components/UploadButton";
+import GenerateInvoiceButtons from "@/components/GenerateInvoiceButtons";
+import { useRefresh } from "@/contexts/RefreshContext";
+import LoadingIcon from "@/components/LoadingIcon";
 
-const mockCategorySpending = [
-  { categoria: "padaria", valor: 120 },
-  { categoria: "farmacia", valor: 300 },
-  { categoria: "transporte", valor: 250 },
-  { categoria: "delivery", valor: 400 },
-  { categoria: "mercado", valor: 550 },
-  { categoria: "assinaturas", valor: 180 },
-  { categoria: "compras", valor: 600 },
-  { categoria: "carro", valor: 320 },
-  { categoria: "games", valor: 220 },
-  { categoria: "restaurante", valor: 450 },
-  { categoria: "bebidas", valor: 200 },
-  { categoria: "saude", valor: 350 },
-  { categoria: "educacao", valor: 400 },
-  { categoria: "hobbies", valor: 150 },
-  { categoria: "roupas", valor: 270 },
-  { categoria: "eletronicos", valor: 500 },
-  { categoria: "viagem", valor: 800 },
-  { categoria: "presentes", valor: 120 },
-  { categoria: "pet", valor: 90 },
-  { categoria: "telefonia", valor: 230 },
-  { categoria: "internet", valor: 180 },
-  { categoria: "seguro", valor: 310 },
-  { categoria: "impostos", valor: 400 },
-  { categoria: "outros", valor: 220 },
-];
-
-const mockAnnualSpending = {
-  total: 15000,
-  meses: [
-    { mes: "Jan", valor: 1200 },
-    { mes: "Fev", valor: 1300 },
-    { mes: "Mar", valor: 1100 },
-    { mes: "Abr", valor: 1400 },
-    { mes: "Mai", valor: 1250 },
-    { mes: "Jun", valor: 1000 },
-    { mes: "Jul", valor: 1350 },
-    { mes: "Ago", valor: 1450 },
-    { mes: "Set", valor: 1600 },
-    { mes: "Out", valor: 1300 },
-    { mes: "Nov", valor: 1250 },
-    { mes: "Dez", valor: 1500 },
-  ],
-};
-
-const mockInsights = {
-  maiorCategoria: "Alimentação",
-  gastosSemanais: 750,
-  maiorGastoCartao: 890,
-  menorGastoCartao: 32.9,
-  diaMaiorGasto: "2025-09-06",
-};
 const DashboardPage: React.FC = () => {
+  const [activeTab, setActiveTab] = useState("Todos");
+  const [dataInicio, setDataInicio] = useState<string>("");
+  const [dataFim, setDataFim] = useState<string>("");
+
+  const [categorySpending, setCategorySpending] = useState<CategoriaChart[]>(
+    []
+  );
+  const [annualSpending, setAnnualSpending] = useState<GeralChart | null>(null);
+  const [insights, setInsights] = useState<Insights | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const { refresh } = useRefresh();
+
+  const fetchCharts = async () => {
+    setLoading(true);
+    try {
+      const categoriaFiltro = activeTab === "Todos" ? undefined : activeTab;
+
+      const [categoriesData, geralData, insightsData] = await Promise.all([
+        getGastosPorCategoria({
+          categoria: categoriaFiltro,
+          data_inicio: dataInicio,
+          data_fim: dataFim,
+        }),
+        getGastosGerais({
+          categoria: categoriaFiltro,
+          data_inicio: dataInicio,
+          data_fim: dataFim,
+        }),
+        getInsights({ data_inicio: dataInicio, data_fim: dataFim }),
+      ]);
+      setCategorySpending(categoriesData);
+      setAnnualSpending(geralData);
+      setInsights(insightsData);
+    } catch (err) {
+      console.error("Erro ao buscar dados do dashboard:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchCharts();
+  }, [activeTab, dataInicio, dataFim, refresh]);
+
   return (
     <div className="min-h-screen bg-[#F8F7FD]">
       <div className="relative w-full h-[80px] bg-gradient-to-r from-[#54C8F1] to-[#348AEC] flex justify-between items-center px-10 overflow-hidden">
@@ -102,36 +107,52 @@ const DashboardPage: React.FC = () => {
           <span className="text-white text-[16px]">
             Precisa de uma fatura para testar?
           </span>
-
-          <button className="cursor-pointer h-[30px] px-4 bg-white text-[#49A1E8] rounded-[25px] font-semibold">
-            Gerar PDF
-          </button>
-          <button className="cursor-pointer h-[30px] px-4 bg-white text-[#49A1E8] rounded-[25px] font-semibold">
-            Gerar CSV
-          </button>
+          <GenerateInvoiceButtons />
         </div>
       </div>
 
       <div className="flex p-[18px]">
         <div className="w-2/3 mr-6 p-16">
-          <TransactionsTable />
+          <TransactionsTable
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            dataInicio={dataInicio}
+            setDataInicio={setDataInicio}
+            dataFim={dataFim}
+            setDataFim={setDataFim}
+          />
         </div>
         <div className="w-1/3 rounded-[10px]">
           <div className="flex justify-end px-10 pt-6 gap-4">
-            <button className="mt-4 h-[40px] px-6 bg-[#368EED] text-white rounded-[25px] font-semibold text-[15px] hover:bg-[#2d7bd6] transition">
-              Upload CSV/PDF
-            </button>
-            <button className="mt-4 h-[40px] px-6 bg-[#368EED] text-white rounded-[25px] font-semibold text-[15px] hover:bg-[#2d7bd6] transition">
+            <UploadButton />
+            <button
+              className="mt-4 h-[40px] px-6 bg-gray-300 text-white rounded-[25px] font-semibold text-[15px] cursor-not-allowed"
+              disabled
+            >
               Relatório
             </button>
           </div>
           <div className="flex gap-4 flex-col mt-5">
-            <CategoryChartCard data={mockCategorySpending} />
-            <AnnualSpendingCard
-              total={mockAnnualSpending.total}
-              meses={mockAnnualSpending.meses}
-            />
-            <InsightsCard data={mockInsights} />
+            {loading || !categorySpending.length ? (
+              <LoadingIcon />
+            ) : (
+              <CategoryChartCard data={categorySpending} />
+            )}
+
+            {loading || !annualSpending ? (
+              <LoadingIcon />
+            ) : (
+              <AnnualSpendingCard
+                total={annualSpending.soma_total}
+                meses={annualSpending.meses}
+              />
+            )}
+
+            {loading || !insights ? (
+              <LoadingIcon />
+            ) : (
+              <InsightsCard data={insights} />
+            )}
           </div>
         </div>
       </div>
