@@ -15,7 +15,7 @@ Frontend em **Next.js** para análise de faturas, consumindo o backend em Flask.
 
 ## Deploy
 
-🔗 Dashboard: [https://invoice-analyzer-frontend.vercel.app/dashboard](https://invoice-analyzer-frontend.vercel.app/dashboard)
+🔗 Dashboard: [https://invoice-analyzer-frontend.vercel.app/dashboard](https://invoice-analyzer-frontend.vercel.app/)
 
 ## Login para testes
 
