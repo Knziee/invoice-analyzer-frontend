@@ -111,8 +111,8 @@ const DashboardPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex p-[18px]">
-        <div className="w-2/3 mr-6 p-16">
+      <div className="flex w-full">
+        <div className="w-2/3 mr-6 p-16 mt-9">
           <TransactionsTable
             activeTab={activeTab}
             setActiveTab={setActiveTab}
@@ -122,8 +122,8 @@ const DashboardPage: React.FC = () => {
             setDataFim={setDataFim}
           />
         </div>
-        <div className="w-1/3 rounded-[10px]">
-          <div className="flex justify-end px-10 pt-6 gap-4">
+        <div className="max-w-[500px] w-[40%] rounded-[10px]">
+          <div className="flex justify-end pt-6 gap-4">
             <UploadButton />
             <button
               className="mt-4 h-[40px] px-6 bg-gray-300 text-white rounded-[25px] font-semibold text-[15px] cursor-not-allowed"
