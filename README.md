@@ -1,23 +1,21 @@
-# Invoice Analyzer - Backend
+# Invoice Analyzer - Frontend
 
-Backend simples em **Flask** para análise de faturas em CSV e PDF, integrado ao frontend em **Next.js**. Permite login, upload de faturas e análise de transações.
+Frontend em **Next.js** para análise de faturas, consumindo o backend em Flask. Dashboard interativo com gráficos de gastos e insights por categoria.
 
 ## Tecnologias
 
-- **Python 3.11+**  
-- **Flask 3**  
-- **Flask-CORS**  
-- **SQLAlchemy**  
-- **Pandas / NumPy**  
-- **pdfplumber / pdfminer.six / pypdfium2**  
-- **JWT para autenticação**  
-- **Gunicorn** (deploy)
+- **Next.js 15**  
+- **React 19**
+ - **TypeScript 5**  
+- **TailwindCSS 4**  
+- **React Icons**  
+- **Recharts** (gráficos)  
+- **Axios** (requisições HTTP)  
+- **React Hot Toast** (notificações)
 
 ## Deploy
 
-🔗 Frontend: [Invoice Analyzer Dashboard](https://invoice-analyzer-frontend.vercel.app/dashboard)
-
-(Backend rodando local ou via deploy próprio, link não fornecido)
+🔗 Dashboard: [https://invoice-analyzer-frontend.vercel.app/dashboard](https://invoice-analyzer-frontend.vercel.app/dashboard)
 
 ## Login para testes
 
