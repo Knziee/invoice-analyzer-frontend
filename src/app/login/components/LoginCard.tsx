@@ -1,36 +1,43 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import axios, { AxiosError } from "axios";
 import { FiMail, FiLock } from "react-icons/fi";
 import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
-import { showError, showSuccess } from "@/utils/toast";
-import api from "@/services/api";
 import { getToken, login } from "@/services/authService";
+import LoadingScreen from "@/components/LoadingScreen";
 
 const LoginCard: React.FC = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
 
   const router = useRouter();
 
-  const handleLogin = async () => {
-    try {
-      const token = await login({ username: email, password });
-      if (token) {
-        router.push("/dashboard");
-      }
-    } catch (err) {
-      console.error("Erro ao logar:", err);
-    }
-  };
-
-  useEffect(() => {
-    const token = getToken();
+const handleLogin = async () => {
+  try {
+    setLoading(true);
+    const token = await login({ username: email, password });
     if (token) {
-      router.push("/dashboard");
+      setTimeout(() => {
+        router.push("/dashboard");
+      }, 1500);
+    } else {
+      setLoading(false);
     }
-  }, [router]);
+  } catch (err) {
+    console.error("Erro ao logar:", err);
+    setLoading(false);
+  }
+};
+
+
+useEffect(() => {
+  const token = getToken();
+  if (token) {
+    router.replace("/dashboard");
+  }
+}, [router]);
+ 
+  if (loading) return <LoadingScreen />;
 
   return (
     <div className="w-[390px] h-[460px] bg-white/20 backdrop-blur-md rounded-[50px] shadow-lg flex flex-col items-center">

@@ -17,7 +17,7 @@ import { useRefresh } from "@/contexts/RefreshContext";
 import Header from "@/components/Header";
 
 const DashboardPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState("Todos");
+  const [activeTab, setActiveTab] = useState<string>("Todos");
   const [dataInicio, setDataInicio] = useState<string>("");
   const [dataFim, setDataFim] = useState<string>("");
 
@@ -26,7 +26,7 @@ const DashboardPage: React.FC = () => {
   );
   const [annualSpending, setAnnualSpending] = useState<GeralChart | null>(null);
   const [insights, setInsights] = useState<Insights | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<boolean>(true);
 
   const { refresh } = useRefresh();
 
