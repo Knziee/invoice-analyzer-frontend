@@ -11,7 +11,7 @@ import {
 } from "@/services/transactionService";
 import { showError, showSuccess } from "@/utils/toast";
 import { useRefresh } from "@/contexts/RefreshContext";
-import LoadingIcon from "./LoadingIcon";
+import LoadingIcon from "../../../components/LoadingIcon";
 
 interface Transacao {
   id: number;

@@ -8,7 +8,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import LoadingIcon from "./LoadingIcon";
+import LoadingIcon from "../../../../components/LoadingIcon";
 
 interface AnnualSpendingCardProps {
   total?: number;

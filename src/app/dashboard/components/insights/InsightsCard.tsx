@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import LoadingIcon from "./LoadingIcon";
+import LoadingIcon from "@/components/LoadingIcon";
 
 interface Insights {
   maior_categoria: string | null;

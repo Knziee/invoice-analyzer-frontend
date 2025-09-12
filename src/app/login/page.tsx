@@ -1,7 +1,7 @@
 import React from "react";
-import BackgroundWaves from "@/components/BackgroundWaves";
+import BackgroundWaves from "@/app/login/components/BackgroundWaves";
 import Logo from "@/components/Logo";
-import LoginCard from "@/components/LoginCard";
+import LoginCard from "@/app/login/components/LoginCard";
 
 const LoginPage: React.FC = () => {
   return (

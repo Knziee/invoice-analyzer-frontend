@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
-import LoadingIcon from "./LoadingIcon";
+import LoadingIcon from "../../../../components/LoadingIcon";
 import CategoryChartModal from "./CategoryChartModal";
 import { FiMaximize2 } from "react-icons/fi";
 
