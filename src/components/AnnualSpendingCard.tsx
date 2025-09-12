@@ -8,16 +8,35 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import LoadingIcon from "./LoadingIcon";
 
 interface AnnualSpendingCardProps {
-  total: number;
-  meses: { mes: string; valor: number }[];
+  total?: number;
+  meses?: { mes: string; valor: number }[];
+  loading?: boolean;
 }
 
 const AnnualSpendingCard: React.FC<AnnualSpendingCardProps> = ({
   total,
   meses,
+  loading,
 }) => {
+  if (loading) {
+    return (
+      <div className="bg-white p-4 rounded-b-lg shadow-md border border-gray-200 flex justify-center items-center h-40">
+        <LoadingIcon />
+      </div>
+    );
+  }
+
+  if (!total || !meses || meses.length === 0) {
+    return (
+      <div className="bg-white p-4 rounded-b-lg shadow-md border border-gray-200 flex justify-center items-center h-40">
+        <span className="text-gray-500 text-sm">Sem dados</span>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-white p-4 rounded-b-lg shadow-md border border-gray-200">
       <h2 className="text-lg font-semibold mb-4">Visão Geral</h2>

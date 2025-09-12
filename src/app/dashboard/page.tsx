@@ -16,7 +16,6 @@ import {
 import UploadButton from "@/components/UploadButton";
 import GenerateInvoiceButtons from "@/components/GenerateInvoiceButtons";
 import { useRefresh } from "@/contexts/RefreshContext";
-import LoadingIcon from "@/components/LoadingIcon";
 
 const DashboardPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState("Todos");
@@ -133,26 +132,13 @@ const DashboardPage: React.FC = () => {
             </button>
           </div>
           <div className="flex gap-4 flex-col mt-5">
-            {loading || !categorySpending.length ? (
-              <LoadingIcon />
-            ) : (
-              <CategoryChartCard data={categorySpending} />
-            )}
-
-            {loading || !annualSpending ? (
-              <LoadingIcon />
-            ) : (
-              <AnnualSpendingCard
-                total={annualSpending.soma_total}
-                meses={annualSpending.meses}
-              />
-            )}
-
-            {loading || !insights ? (
-              <LoadingIcon />
-            ) : (
-              <InsightsCard data={insights} />
-            )}
+            <CategoryChartCard data={categorySpending} loading={loading} />
+            <AnnualSpendingCard
+              total={annualSpending?.soma_total}
+              meses={annualSpending?.meses}
+              loading={loading}
+            />
+            <InsightsCard data={insights} loading={loading} />
           </div>
         </div>
       </div>

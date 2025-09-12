@@ -123,11 +123,11 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
           <button
             key={cat}
             onClick={() => setActiveTab(cat)}
-            className={`relative px-6 py-2 text-sm font-semibold rounded-t-lg transition 
+            className={`cursor-pointer relative px-6 py-2 text-sm font-semibold rounded-t-lg transition 
               ${
                 activeTab === cat
                   ? "bg-white text-blue-600 shadow-md z-10"
-                  : "bg-blue-100 ml-[-4px] text-gray-500 hover:bg-gray-200"
+                  : "bg-blue-100 ml-[-4px] text-gray-500 hover:bg-blue-200"
               }`}
           >
             {cat.charAt(0).toUpperCase() + cat.slice(1)}
@@ -211,7 +211,7 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
               {loading ? (
                 <tr>
                   <td colSpan={6} className="text-center py-8">
-                    <LoadingIcon /> 
+                    <LoadingIcon />
                   </td>
                 </tr>
               ) : transacoes.length === 0 ? (
@@ -238,7 +238,7 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
                         <FiEdit2 size={18} />
                       </button>
                       <button
-                        className="p-1 text-red-500 hover:text-red-700"
+                        className="cursor-pointer p-1 text-red-500 hover:text-red-700"
                         onClick={() => handleDelete(t.id)}
                       >
                         <FiTrash2 size={18} />

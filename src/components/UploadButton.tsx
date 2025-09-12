@@ -52,7 +52,7 @@ const UploadButton: React.FC = () => {
       />
       <button
         onClick={handleClick}
-        className="mt-4 h-[40px] px-6 bg-[#368EED] text-white rounded-[25px] font-semibold text-[15px] hover:bg-[#2d7bd6] transition flex items-center gap-2 justify-center"
+        className="cursor-pointer mt-4 h-[40px] px-6 bg-[#368EED] text-white rounded-[25px] font-semibold text-[15px] hover:bg-[#2d7bd6] transition flex items-center gap-2 justify-center"
       >
         <FiUpload size={18} />
         Upload CSV/PDF
